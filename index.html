@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joy Magibaj — Beach Anime</title>
+<style>
+:root{--bg1:#021124;--bg2:#0b5a83;--accent:#ffcc00;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Poppins,sans-serif;color:#fff;background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.site{width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.03), rgba(0,0,0,0.15));border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(0,0,0,0.25);}
+.logo{font-size:22px;color:var(--accent);letter-spacing:1px;}
+nav a{color:var(--accent);text-decoration:none;margin-left:14px;font-weight:600;}
+.main{display:grid;grid-template-columns:1fr 420px;gap:20px;padding:24px;}
+.scene{background: linear-gradient(180deg,#a3e3ff 0%, #7ed0ff 50%, #fff1b3 100%);border-radius:12px;position:relative;overflow:hidden;padding:18px;min-height:520px;}
+.sun{position:absolute;right:60px;top:30px;width:160px;height:160px;filter: drop-shadow(0 8px 20px rgba(255,170,0,0.25));animation:sunPulse 6s linear infinite;}
+@keyframes sunPulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:220px;}
+.wave{position:absolute;left:0;right:0;bottom:0;height:220px;background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="220"><path fill="%23ffffff" fill-opacity="0.15" d="M0 120 Q140 80 280 120 T560 120 T840 120 T1120 120 T1400 120 L1400 220 L0 220 Z"/></svg>') repeat-x 0 0;background-size:600px 220px;animation: waveMove 8s linear infinite;opacity:0.9;}
+.wave.alt{bottom:10px;opacity:0.6;filter: blur(2px);animation-duration:10s;transform:translateY(6px);}
+@keyframes waveMove{from{background-position-x:0} to{background-position-x:-600px}}
+.characters{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;gap:18px;padding:12px;}
+.char{width:180px;height:360px;display:flex;align-items:flex-end;justify-content:center;transform-origin:center bottom;}
+.float{animation: floatAnim 3.6s ease-in-out infinite;}
+.float.slow{animation-duration:4.8s;}
+@keyframes floatAnim{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.panel{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.05));}
+.panel h3{margin-top:0;color:var(--accent);}
+.tips{list-style:none;padding:0;margin:12px 0 0 0;}
+.tips li{background:rgba(0,0,0,0.25);padding:10px;margin-bottom:8px;border-radius:8px;text-align:left;color:#fffdf0;font-size:14px;}
+.controls{display:flex;gap:8px;margin-top:12px;}
+.btn{background:var(--accent);border:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700;}
+footer{padding:12px 20px;text-align:center;font-size:13px;color:#fff;background:rgba(0,0,0,0.08);}
+@media(max-width:980px){.main{grid-template-columns:1fr;}.panel{order:2}}
+@media (prefers-reduced-motion: reduce){.float,.wave,.sun{animation:none}}
+</style>
+</head>
+<body>
+<div class="site">
+<header>
+<div class="logo">🔥 Joy Magibaj 🔥</div>
+<nav>
+<a href="#tips">টিপস</a>
+<a href="#style">স্টাইল</a>
+<a href="#dating">ডেটিং</a>
+</nav>
+</header>
+
+<div class="main">
+<div class="scene" aria-label="Animated beach scene">
+<svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+<defs><radialGradient id="g1"><stop offset="0%" stop-color="#fff59d"/><stop offset="100%" stop-color="#ff8a00"/></radialGradient></defs>
+<circle cx="100" cy="100" r="60" fill="url(#g1)"/>
+</svg>
+
+<div class="characters" id="characters">
+<div class="char float" title="Joy — Beach babe">
+<!-- placeholder image: anime bikini lady, Joy in Love written -->
+<img src="https://i.ibb.co/9H0t5Qb/joy-bikini.png" alt="Joy in Love anime lady" style="width:180px;height:360px;border-radius:12px;"/>
+</div>
+</div>
+
+<div class="waves" aria-hidden="true"><div class="wave"></div><div class="wave alt"></div></div>
+</div>
+
+<aside class="panel" id="panel">
+<h3>টিপস — Joy Magibaj</h3>
+<p>বিচ সিন থেকে অনুপ্রেরণা নিয়ে কিছু ছোট কিন্তু এম্প্যাক্টফুল টিপস:</p>
+<ul class="tips" id="tipsList">
+<li>চলাফেরা শালীন রাখো — confidence আসে আচরণ থেকে।</li>
+<li>কাপড় স্লিক হোক — সিম্পল কিন্তু ফিটিং গুরত্বপূর্ণ।</li>
+<li>স্মার্ট কন্টেন্ট শেয়ার করো — মজা করো, তবে রিস্পেক্ট রাখো।</li>
+</ul>
+
+<div class="controls">
+<button class="btn" onclick="addTip()">নতুন টিপ যোগ কর</button>
+<button class="btn" onclick="randomTip()">র‍্যান্ডম টিপ দেখাও</button>
+</div>
+
+<div style="margin-top:12px">
+<strong>নোট:</strong> ক্যারেক্টারগুলো stylized SVG/AI image — বিকিনি তে লেখা “Joy in Love”।
+</div>
+</aside>
+</div>
+
+<footer>© 2025 Joy Magibaj — Designed with care</footer>
+</div>
+
+<script>
+const tips=["Confidence is your best outfit.","Smile more — it's magnetic.","Respect and charm go together.","Keep fitness simple: consistency beats intensity."];
+function randomTip(){const idx=Math.floor(Math.random()*tips.length);alert("Random Tip: "+tips[idx]);}
+function addTip(){const t=prompt("নতুন টিপ লিখো (বাংলা/ইংরেজি):");if(t&&t.trim().length>2){tips.push(t.trim());const ul=document.getElementById('tipsList');const li=document.createElement('li');li.textContent=t.trim();ul.prepend(li);}}
+document.querySelectorAll('.char').forEach(c=>{c.addEventListener('mouseenter',()=>c.style.transform='scale(1.06)');c.addEventListener('mouseleave',()=>c.style.transform='');});
+window.addEventListener('load',()=>{const live=document.createElement('div');live.setAttribute('aria-live','polite');live.style.position='absolute';live.style.left='-9999px';live.textContent='Animated beach scene loaded';document.body.appendChild(live);});
+</script>
+</body>
+</html>
